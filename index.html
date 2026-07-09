@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Legal: Candidatos e Partidos às Eleições 2026</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2c5282;
+            --accent-color: #3182ce;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --light-text: #718096;
+            --border-color: #e2e8f0;
+            --success-color: #38a169;
+            --warning-color: #d69e2e;
+            --danger-color: #e53e3e;
+            --info-color: #3182ce;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-top: 50px;
+            font-size: 1.8rem;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            margin-top: 30px;
+        }
+
+        .disclaimer {
+            background-color: #fffbeb;
+            border-left: 5px solid var(--warning-color);
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            color: #744210;
+        }
+
+        .disclaimer strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* Estilos das Tabelas */
+        .table-container {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            overflow-x: auto;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 1000px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #f0f4f8;
+        }
+
+        .candidate-name {
+            font-weight: 700;
+            color: var(--secondary-color);
+            white-space: nowrap;
+        }
+
+        .party-tag {
+            display: inline-block;
+            background-color: #edf2f7;
+            color: var(--secondary-color);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+        }
+
+        /* Badges de Status */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-yes {
+            background-color: #fed7d7;
+            color: #9b2c2c;
+        }
+
+        .badge-yes-anulled {
+            background-color: #fefcbf;
+            color: #975a16;
+        }
+
+        .badge-no-info {
+            background-color: #edf2f7;
+            color: #4a5568;
+        }
+
+        .badge-no {
+            background-color: #c6f6d5;
+            color: #276749;
+        }
+
+        .source-link {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--light-text);
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* Timeline Resumo */
+        .timeline-container {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .timeline-card {
+            border-left: 4px solid var(--border-color);
+            padding-left: 20px;
+        }
+
+        .timeline-card h4 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .timeline-card.danger { border-left-color: var(--danger-color); }
+        .timeline-card.warning { border-left-color: var(--warning-color); }
+        .timeline-card.info { border-left-color: var(--info-color); }
+        .timeline-card.success { border-left-color: var(--success-color); }
+
+        .timeline-card ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .timeline-card li {
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        /* Considerações Finais */
+        .conclusions {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .conclusions ol {
+            padding-left: 20px;
+        }
+
+        .conclusions li {
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            h1 { font-size: 1.8rem; }
+            th, td { padding: 10px; font-size: 0.8rem; }
+            .timeline-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>⚖️ Painel Legal: Eleições Presidenciais 2026</h1>
+        <p style="margin-top: 10px; font-size: 1.1rem; opacity: 0.9;">Levantamento de Investigações e Condenações Cíveis e Criminais de Candidatos e Partidos</p>
+    </header>
+
+    <div class="disclaimer">
+        <strong>⚠️ Nota Metodológica Importante</strong>
+        Esta análise foi elaborada <strong>exclusivamente</strong> com base nos resultados de pesquisa fornecidos (período coberto até meados de 2026). Informações sobre processos sigilosos, em sigilo de justiça, acordos de não divulgação ou condenações muito recentes podem não estar refletidas. <br>
+        <strong>A ausência de informações nos resultados NÃO significa a inexistência de processos.</strong> Para uma certidão negativa/official, consulte os diários oficiais e os portais dos tribunais (e-SAJ, Jusbrasil, etc.).
+    </div>
+
+    <h2>📊 Resumo Executivo por Categoria</h2>
+    <div class="timeline-container">
+        <div class="timeline-card danger">
+            <h4>🔴 Condenações Confirmadas</h4>
+            <ul>
+                <li><strong>Lula (PT):</strong> Condenações da Lava Jato (Anuladas em 2021 pelo STF).</li>
+                <li><strong>Rui Costa Pimenta (PCO):</strong> Condenado por calúnia em 2ª instância.</li>
+                <li><strong>Heró Bezerra (PRTB):</strong> Possui condenações na Justiça Eleitoral a reverter.</li>
+            </ul>
+        </div>
+        <div class="timeline-card warning">
+            <h4>🟡 Investigações/Processos em Andamento</h4>
+            <ul>
+                <li><strong>Flávio Bolsonaro (PL):</strong> Caso das "rachadinhas" e ex-assessor Fabrício Queiroz.</li>
+                <li><strong>Renan Santos (Missão):</strong> Processo judicial por acusação de estupro (que ele nega).</li>
+                <li><strong>Romeu Zema (Novo):</strong> Notificado pelo STJ para responder denúncia por calúnia contra Ministro do STF.</li>
+                <li><strong>Cabo Daciolo (Mobiliza):</strong> Listado como réu em 4 ações judiciais (dados de 2018).</li>
+            </ul>
+        </div>
+        <div class="timeline-card info">
+            <h4>🔵 Sem Informações nos Resultados</h4>
+            <ul>
+                <li><strong>Augusto Cury (Avante)</strong></li>
+                <li><strong>Joaquim Barbosa (DC)</strong></li>
+                <li><strong>Hertz Dias (PSTU)</strong></li>
+                <li><strong>Samara Martins (UP)</strong></li>
+                <li><strong>Edmilson Costa (PCB)</strong></li>
+                <li><strong>Ronaldo Caiado (PSD)</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>📋 Tabela 1: Situação Legal Individual dos Candidatos</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Candidato</th>
+                    <th>Investigações Cíveis</th>
+                    <th>Condenações Cíveis</th>
+                    <th>Investigações Criminais</th>
+                    <th>Condenações Criminais</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Lula -->
+                <tr>
+                    <td>
+                        <span class="candidate-name">Lula</span><br>
+                        <span class="party-tag">PT</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td>
+                        <span class="badge badge-yes-anulled">Sim (Anulada)</span><br>
+                        Processos da Operação Lava Jato, anulados em 2021 pelo Min. Edson Fachin (STF).
+                        <span class="source-link">Fontes: [60][61][64]</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-yes-anulled">Sim (Anulada)</span><br>
+                        Condenações da Lava Jato foram anuladas.
+                        <span class="source-link">Fontes: [60][64]</span>
+                    </td>
+                </tr>
+                <!-- Flávio Bolsonaro -->
+                <tr>
+                    <td>
+                        <span class="candidate-name">Flávio Bolsonaro</span><br>
+                        <span class="party-tag">PL</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Alvo de investigações relacionadas ao caso das "rachadinhas" e prisão do ex-assessor Fabrício Queiroz.
+                        <span class="source-link">Fontes: [3][4]</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-no">Não</span><br>
+                        Até o momento dos dados, não possui condenação criminal definitiva.
+                        <span class="source-link">Fontes: [4]</span>
+                    </td>
+                </tr>
+                <!-- Renan Santos -->
+                <tr>
+                    <td>
+                        <span class="candidate-name">Renan Santos</span><br>
+                        <span class="party-tag">Missão</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Buscou na Justiça de SP remover postagens que o associavam a uma acusação de estupro (pedido negado).
+                        <span class="source-link">Fontes: [5][7]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Existe um processo judicial em andamento sobre acusação de estupro (registrada em 2021).
+                        <span class="source-link">Fontes: [5][7]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não há menção a definitivas</span></td>
+                </tr>
+                <!-- Ronaldo Caiado -->
+                <tr>
+                    <td>
+                        <span class="candidate-name">Ronaldo Caiado</span><br>
+                        <span class="party-tag">PSD</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- Romeu Zema -->
+                <tr>
+                    <td>
+                        <span class="candidate-name">Romeu Zema</span><br>
+                        <span class="party-tag">Novo</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Notificado pelo STJ para responder denúncia da PGR por calúnia contra o Min. Gilmar Mendes (STF).
+                        <span class="source-link">Fontes: [15][16]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não há menção a definitivas</span></td>
+                </tr>
+                <!-- Augusto Cury -->
+                <tr>
+                    <td>
+                        <span class="candidate-name">Augusto Cury</span><br>
+                        <span class="party-tag">Avante</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- Joaquim Barbosa -->
+                <tr>
+                    <td>
+                        <span class="candidate-name">Joaquim Barbosa</span><br>
+                        <span class="party-tag">DC</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- Hertz Dias -->
+                <tr>
+                    <td>
+                        <span class="candidate-name">Hertz Dias</span><br>
+                        <span class="party-tag">PSTU</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- Samara Martins -->
+                <tr>
+                    <td>
+                        <span class="candidate-name">Samara Martins</span><br>
+                        <span class="party-tag">UP</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- Cabo Daciolo -->
+                <tr>
+                    <td>
+                        <span class="candidate-name">Cabo Daciolo</span><br>
+                        <span class="party-tag">Mobiliza</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Aparece como réu em 4 ações judiciais (conforme levantamento de 2018).
+                        <span class="source-link">Fontes: [44]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não há menção a definitivas</span></td>
+                </tr>
+                <!-- Edmilson Costa -->
+                <tr>
+                    <td>
+                        <span class="candidate-name">Edmilson Costa</span><br>
+                        <span class="party-tag">PCB</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- Heró Bezerra -->
+                <tr>
+                    <td>
+                        <span class="candidate-name">Heró Bezerra</span><br>
+                        <span class="party-tag">PRTB</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Candidatura contestada pelo MPF no RN em 2018 (questões eleitorais).
+                        <span class="source-link">Fontes: [53]</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Precisa reverter duas condenações na Justiça Eleitoral para ser candidato.
+                        <span class="source-link">Fontes: [120]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não há menção a criminais definitivas</span></td>
+                </tr>
+                <!-- Rui Costa Pimenta -->
+                <tr>
+                    <td>
+                        <span class="candidate-name">Rui Costa Pimenta</span><br>
+                        <span class="party-tag">PCO</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Condenado por calúnia em 2ª instância.
+                        <span class="source-link">Fontes: [55]</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Virou réu na Justiça Federal após representação da Conib.
+                        <span class="source-link">Fontes: [58]</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Condenação por calúnia confirmada em 2ª instância.
+                        <span class="source-link">Fontes: [55]</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>🏛️ Tabela 2: Situação Legal Estrutural dos Partidos</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Partido</th>
+                    <th>Investigações/Questões Cíveis</th>
+                    <th>Condenações Cíveis</th>
+                    <th>Investigações/Questões Criminais</th>
+                    <th>Condenações Criminais</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- PT -->
+                <tr>
+                    <td><span class="party-tag" style="background-color: #e53e3e; color: white;">PT</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        TSE determinou remoção de publicação que associava o PT a organizações criminosas. Ação no STF contra regras da Justiça Eleitoral.
+                        <span class="source-link">Fontes: [65][67]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- PL -->
+                <tr>
+                    <td><span class="party-tag" style="background-color: #1a365d; color: white;">PL</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        TSE apontou documento do PL com conclusões "falsas e mentirosas".
+                        <span class="source-link">Fontes: [74]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- Missão -->
+                <tr>
+                    <td><span class="party-tag" style="background-color: #2b6cb0; color: white;">MISSÃO</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Justiça Eleitoral do RJ abriu investigação sobre o partido por títulos falsos.
+                        <span class="source-link">Fontes: [76]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- PSD -->
+                <tr>
+                    <td><span class="party-tag" style="background-color: #2f855a; color: white;">PSD</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Justiça Eleitoral determinou que pré-candidato (Eduardo Paes) retire conteúdo de redes sociais.
+                        <span class="source-link">Fontes: [80]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- Novo -->
+                <tr>
+                    <td><span class="party-tag" style="background-color: #f6ad55; color: #7b341e;">NOVO</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Entrou com diversas ações no TSE contra propagandas eleitorais de outros partidos (ex: PT) e por propaganda antecipada.
+                        <span class="source-link">Fontes: [85][86][89]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- Avante -->
+                <tr>
+                    <td><span class="party-tag" style="background-color: #9b2c2c; color: white;">AVANTE</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        TRE-SE cassou chapa do partido em Laranjeiras por fraude à cota de gênero (2024).
+                        <span class="source-link">Fontes: [93]</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        TJ-DF manteve condenação do partido a indenizar militar por filiá-lo sem consentimento.
+                        <span class="source-link">Fontes: [92]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- DC -->
+                <tr>
+                    <td><span class="party-tag" style="background-color: #318793; color: white;">DC</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Processo disciplinar interno que resultou na expulsão de Aldo Rebelo (homologado pela Justiça Eleitoral).
+                        <span class="source-link">Fontes: [95][97]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- PSTU -->
+                <tr>
+                    <td><span class="party-tag" style="background-color: #e53e3e; color: white;">PSTU</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Propaganda na TV já foi suspensa pela Justiça Eleitoral (2004). Questões com prestação de contas do Fundo Eleitoral.
+                        <span class="source-link">Fontes: [100][102]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- UP -->
+                <tr>
+                    <td><span class="party-tag" style="background-color: #d69e2e; color: #744210;">UP</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Contestou no TSE a federação "União Brasil com Progressistas" por suposto plágio de sigla.
+                        <span class="source-link">Fontes: [106][109]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- Mobiliza -->
+                <tr>
+                    <td><span class="party-tag" style="background-color: #553c9a; color: white;">MOBILIZA</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Justiça Eleitoral anulou todos os votos do partido em Marília/SP (2024) por fraude à cota de gênero. TRE-PE afastou vereador e aplicou sanções.
+                        <span class="source-link">Fontes: [110][111]</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Anulação de votos e sanções eleitorais configuram condenações/sanções cíveis-eleitorais.
+                        <span class="source-link">Fontes: [110][111]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- PCB -->
+                <tr>
+                    <td><span class="party-tag" style="background-color: #1a202c; color: white;">PCB</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        TSE suspendeu repasse do Fundo Eleitoral por falta de prestação de contas (2020). TRE-AM notificou diretório sobre contas.
+                        <span class="source-link">Fontes: [117][118]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- PRTB -->
+                <tr>
+                    <td><span class="party-tag" style="background-color: #2c7a7b; color: white;">PRTB</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Mencionado que empresários precisam reverter condenações na JE para serem candidatos pela legenda.
+                        <span class="source-link">Fontes: [120]</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-yes">Sim (Indireto)</span><br>
+                        A menção a "reverter condenações" indica a existência de condenações no âmbito do partido.
+                        <span class="source-link">Fontes: [120]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                </tr>
+                <!-- PCO -->
+                <tr>
+                    <td><span class="party-tag" style="background-color: #c53030; color: white;">PCO</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        TSE abriu inquérito para apurar ataques do PCO à Justiça Eleitoral. Ação de cassação de registro do partido por falta de prestação de contas está parada há meses.
+                        <span class="source-link">Fontes: [125][126][128]</span>
+                    </td>
+                    <td><span class="badge badge-no-info">Não especificadas</span></td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        Presidente e dirigente nacional viraram réus na Justiça Federal (representação da Conib).
+                        <span class="source-link">Fontes: [58]</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-yes">Sim</span><br>
+                        O Presidente do partido (Rui Costa Pimenta) possui condenação criminal por calúnia (2ª instância).
+                        <span class="source-link">Fontes: [55]</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>🔍 Considerações Finais e Padrões Observados</h2>
+    <div class="conclusions">
+        <ol>
+            <li>
+                <strong>Natureza dos Processos:</strong> A esmagadora maioria das questões legais identificadas é de natureza <strong>eleitoral</strong> (fraudes à cota de gênero, propaganda irregular, prestação de contas) ou <strong>cível</strong> (calúnia, direito de resposta, filiação irregular). Investigações criminais complexas (como as da Lava Jato) são menos frequentes na amostra e, no caso de Lula, foram <strong>anuladas</strong> pelo STF.
+            </li>
+            <li>
+                <strong>Partidos Menores com Mais Questões Estruturais:</strong> Há um padrão claro onde agremiações menores ou de nova criação (PCO, Mobiliza, PCB, PRTB) aparecem com mais problemas de conformidade, especialmente ligados à <strong>prestação de contas</strong> de recursos públicos (Fundo Eleitoral) e regras de gênero.
+            </li>
+            <li>
+                <strong>Desacoplamento Candidato vs. Partido:</strong> Fica evidente que um candidato pode ter processos pessoais sérios (como Renan Santos ou Rui Costa Pimenta) que não geram processos estruturais contra a sigla. Inversamente, o partido pode enfrentar sanções (como o Avante ou Mobiliza) sem que o candidato à presidência citado esteja diretamente envolvido naquele processo específico.
+            </li>
+            <li>
+                <strong>Limitações e Subnotificação:</strong> O campo "Não especificadas" ou "Sem informações" é extenso. Isso ocorre porque: (a) Candidatos sem histórico político recente ou de menor expressão parlamentar tendem a ter menos escrutínio público; (b) Processos em segredo de justiça não aparecem em buscas abertas; (c) A base de pesquisa fornecida tem recortes temporais específicos.
+            </li>
+        </ol>
+    </div>
+
+</div>
+
+</body>
+</html>
